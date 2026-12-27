@@ -1,0 +1,197 @@
+/* Variables personalizadas sobre Bootstrap 5 */
+:root {
+  --ists-primary: #0d3b66;
+  --ists-primary-dark: #092847;
+  --ists-accent: #f5b700;
+  --ists-bg-soft: #f4f7fb;
+  --ists-border: #dbe3ee;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2937;
+  background-color: #ffffff;
+}
+
+/* Accesibilidad: foco visible claro al navegar con teclado (Tab) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--ists-accent);
+  outline-offset: 2px;
+}
+
+/* Personalización de componentes Bootstrap */
+.bg-ists {
+  background-color: var(--ists-primary) !important;
+}
+
+.text-ists {
+  color: var(--ists-primary) !important;
+}
+
+.badge-ists {
+  background-color: rgba(13, 59, 102, 0.12);
+  color: var(--ists-primary);
+  font-weight: 600;
+}
+
+.btn-ists {
+  background-color: var(--ists-primary);
+  border-color: var(--ists-primary);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.btn-ists:hover,
+.btn-ists:focus {
+  background-color: var(--ists-primary-dark);
+  border-color: var(--ists-primary-dark);
+  color: #ffffff;
+}
+
+.btn-outline-ists {
+  color: var(--ists-primary);
+  border-color: var(--ists-primary);
+  font-weight: 500;
+}
+
+.btn-outline-ists:hover {
+  background-color: var(--ists-primary);
+  color: #ffffff;
+}
+
+/* Banner principal con Flexbox */
+.hero-section {
+  background-color: var(--ists-bg-soft);
+  border-bottom: 1px solid var(--ists-border);
+}
+
+.hero-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-illustration {
+  flex-shrink: 0;
+}
+
+/* Barra de filtros con Flexbox */
+.filtros-box {
+  background-color: var(--ists-bg-soft);
+  border: 1px solid var(--ists-border);
+}
+
+.filtros-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.filtro-item {
+  flex: 1 1 180px;
+}
+
+.filtro-busqueda {
+  flex: 2 1 240px;
+}
+
+.filtro-accion {
+  flex: 0 0 110px;
+}
+
+/* Catálogo responsivo con CSS Grid */
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* Tarjeta individual de objeto */
+.objeto-card {
+  border: 1px solid var(--ists-border);
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.objeto-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(13, 59, 102, 0.08);
+}
+
+.objeto-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.objeto-icono {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  background-color: var(--ists-bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.objeto-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 1rem 0;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.objeto-meta li {
+  margin-bottom: 0.25rem;
+}
+
+/* Media query propia para tablets (<= 992px) */
+@media (max-width: 992px) {
+  .catalogo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Media query propia para móviles (<= 768px) */
+@media (max-width: 768px) {
+  .hero-flex {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+  }
+
+  .hero-text .d-flex {
+    justify-content: center;
+  }
+
+  .filtros-flex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtro-item,
+  .filtro-busqueda,
+  .filtro-accion {
+    flex: 1 1 100%;
+  }
+
+  .catalogo-grid {
+    grid-template-columns: 1fr;
+  }
+}
